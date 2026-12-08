@@ -17,6 +17,10 @@ Before starting, confirm:
 | Docker / container runtime | Required by scion for agent containers |
 | Python 3 with `venv` module | `python3 -m venv --help` |
 
+Import the [DDE role templates](../README.md#8-import-agent-templates) before
+provisioning agents. The controller and its specialists inherit their model
+settings automatically. For local launches, use the [shared runtime configuration](kesis-local-operations.md#configure-a-new-local-runtime).
+
 ### Environment variables
 
 | Variable | Purpose | Notes |

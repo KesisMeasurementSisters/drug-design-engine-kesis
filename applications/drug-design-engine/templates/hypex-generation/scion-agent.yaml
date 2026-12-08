@@ -13,6 +13,10 @@
 # limitations under the License.
 
 schema_version: "1"
+model: gemini-4-hydrogen-high
+command_args: ["--model", "gemini-4-hydrogen-high"]
+env:
+  AGY_MODEL: gemini-4-hydrogen-high
 description: "Hypothesis Generation Agent — explores scientific literature within an assigned focus area and produces falsifiable hypotheses for the hypothesis-exploration tournament"
 agent_instructions: agents.md
 system_prompt: system-prompt.md

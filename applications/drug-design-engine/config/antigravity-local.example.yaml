@@ -16,12 +16,7 @@
 # this example does not refer to a published image or install scientific tools.
 schema_version: "1"
 image: localhost/dde-antigravity-arm64:agy-1.5.9
-model: gemini-4-hydrogen-high
-command_args:
-  - --model
-  - gemini-4-hydrogen-high
 env:
-  AGY_MODEL: gemini-4-hydrogen-high
   DDE_PACE_DIR: /tmp/dde-pace
   PYTHONDONTWRITEBYTECODE: "1"
 # Add only the authorized run's project and tool mounts in the private copy.

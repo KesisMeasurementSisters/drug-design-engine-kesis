@@ -155,6 +155,11 @@ In the **Resources** section, select the **Templates** tab:
 
 ![Select Templates to Import](docs/images/11-select-templates-to-import.png)
 
+Scion takes the model from each imported role template. The Science Program Lead
+and Scientific Reviewer use Gemini 4 Neon High. The other 20 roles use Gemini 4
+Hydrogen High. Use the same launch configuration for all roles and leave model
+settings in the templates. [Local deployment instructions](docs/kesis-local-operations.md#configure-a-new-local-runtime)
+
 #### 9. Create and Start the `controller` Agent
 
 1. In the left navigation sidebar under **MANAGEMENT**, select **Agents**:
@@ -350,7 +355,7 @@ dde/
 
 Each agent template contains three files:
 
-- **`scion-agent.yaml`** — schema, description, and the `skills:` capability grant
+- **`scion-agent.yaml`** — schema, description, role model, and the `skills:` capability grant
 - **`system-prompt.md`** — persona trigger, 1-2 sentences
 - **`agents.md`** — role instructions, questions owned, output contract
 

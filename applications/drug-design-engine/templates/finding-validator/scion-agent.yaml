@@ -13,6 +13,10 @@
 # limitations under the License.
 
 schema_version: "1"
+model: gemini-4-hydrogen-high
+command_args: ["--model", "gemini-4-hydrogen-high"]
+env:
+  AGY_MODEL: gemini-4-hydrogen-high
 description: "Mechanical finding validator — checks artifact contract, provenance, source tags, and relay codes before the science lead sees a finding"
 agent_instructions: agents.md
 system_prompt: system-prompt.md

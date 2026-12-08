@@ -13,6 +13,10 @@
 # limitations under the License.
 
 schema_version: "1"
+model: gemini-4-hydrogen-high
+command_args: ["--model", "gemini-4-hydrogen-high"]
+env:
+  AGY_MODEL: gemini-4-hydrogen-high
 description: "Computational chemist for virtual screening, molecular docking, cheminformatics, and QSAR modeling"
 agent_instructions: agents.md
 system_prompt: system-prompt.md

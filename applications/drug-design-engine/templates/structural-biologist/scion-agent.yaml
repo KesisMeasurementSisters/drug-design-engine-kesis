@@ -13,6 +13,10 @@
 # limitations under the License.
 
 schema_version: "1"
+model: gemini-4-hydrogen-high
+command_args: ["--model", "gemini-4-hydrogen-high"]
+env:
+  AGY_MODEL: gemini-4-hydrogen-high
 description: "Structural biologist for protein structure analysis, druggability assessment, and binding mode interpretation"
 agent_instructions: agents.md
 system_prompt: system-prompt.md

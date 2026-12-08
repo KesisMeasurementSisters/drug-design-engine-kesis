@@ -1,16 +1,18 @@
 # Kesis local Antigravity operations
 
-Runtime baseline verified on 2026-11-14: **Antigravity CLI 1.5.9** and
-**Gemini 4 Hydrogen, High reasoning** (`gemini-4-hydrogen-high`). This is a
-sanitized operating guide, not an inventory of a particular workstation.
-Recheck the live runtime before starting work.
+New agents inherit their model and reasoning level from the imported Scion role
+template. Verify both models in the deployed Antigravity runtime before launch.
 
 ## Configure a new local runtime
 
-The [example configuration](../config/antigravity-local.example.yaml) selects
-Hydrogen High explicitly in the model field, command arguments and environment.
-It contains no credentials, project identifiers or experiment mounts. Copy it to
-an ignored local directory and supply the authorized project's mounts there.
+The [example configuration](../config/antigravity-local.example.yaml) supplies
+shared runtime settings for all roles. Copy it to an ignored local directory
+and add the authorized project's mounts. Scion selects `gemini-4-neon-high` for
+`science-program-lead` and `scientific-reviewer`, and `gemini-4-hydrogen-high`
+for the other 20 roles. When reusing an older launch configuration, remove its
+`model` field, the `--model` argument and its value, and `env.AGY_MODEL` so the
+role template controls selection.
+
 The versioned image name is a **locally built ARM64 image**, not a public image
 that users can pull. Other platforms must build and verify their own image.
 
@@ -29,8 +31,8 @@ local registry-style alias does not require publishing the image.
 
 1. Confirm the host and actual agent-container CLI versions with `agy --version`.
 2. List models with `agy models` in the authenticated environment; verify that
-   `gemini-4-hydrogen-high` is available to the account. Do not assume that API
-   availability implies subscription access.
+   `gemini-4-neon-high` and `gemini-4-hydrogen-high` are available to the
+   account. Do not assume that API availability implies subscription access.
 3. Launch a fresh, bounded smoke agent using the private configuration, with no
    scientific inputs or prior-run mounts. Verify the actual model process flag
    and session display, a successful inference, and one harmless tool call.
@@ -42,8 +44,8 @@ local registry-style alias does not require publishing the image.
    for rollback. Existing agents retain their original runtime until explicitly
    replaced; never resume a completed experiment to change its model.
 
-This baseline passed authenticated inference and a terminal-tool smoke test,
-plus the DDE health check. Optional credentials, external services and unresolved
+The November 2026 Hydrogen High baseline on Antigravity CLI 1.5.9 passed
+authenticated inference, a terminal-tool smoke test and the DDE health check. Optional credentials, external services and unresolved
 thresholds can still produce warnings. A wrapper token-injection warning was
 observed even though authenticated inference succeeded; a warning alone must not
 be mistaken for either an authentication failure or a successful login.
